@@ -29,7 +29,10 @@ brew install --formula \
   tree \
   htop \
   tmux \
-  gh
+  gh \
+  colima \
+  docker \
+  docker-compose
 
 # Work-only CLI tools (skipped on personal machines)
 if [ "${IS_WORK:-0}" = "1" ]; then
