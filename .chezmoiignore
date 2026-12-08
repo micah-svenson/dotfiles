@@ -3,7 +3,6 @@
 .ssh/**
 {{- end }}
 {{- if .is_work }}
-Library/LaunchAgents/com.micahsvenson.obsidian-sync.plist
 .oh-my-zsh/custom/plugins/notes
 .oh-my-zsh/custom/plugins/notes/**
 {{- end }}
