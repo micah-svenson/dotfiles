@@ -1,3 +1,5 @@
+Include ~/.colima/ssh_config
+
 # PlutoBot — dedicated bot account on this machine
 Host plutobot
   HostName localhost
