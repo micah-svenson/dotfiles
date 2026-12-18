@@ -79,9 +79,20 @@ base="$(cat <<'BASE'
 BASE
 )"
 
+# iTerm2's Claude Code integration: append its it2 hook to every event it tracks,
+# but only where iTerm has created the it2 helper (so other machines stay clean).
+it2="{{ .chezmoi.homeDir }}/.config/iterm2/it2"
+if [ -x "$it2" ]; then it2_cmd="\"$it2\" handle-agent-hook"; else it2_cmd=""; fi
+
 printf '%s' "$base" | jq \
-  --argjson live "$live" '
-    .enabledPlugins = ((.enabledPlugins // {}) + ($live.enabledPlugins // {}))
+  --argjson live "$live" --arg it2 "$it2_cmd" '
+    (if $it2 != "" then
+      reduce ("Notification", "PermissionRequest", "PostToolUse", "PreToolUse",
+              "SessionEnd", "SessionStart", "Stop", "StopFailure",
+              "SubagentStop", "UserPromptSubmit") as $ev
+        (.; .hooks[$ev] += [ { "hooks": [ { "type": "command", "command": $it2 } ] } ])
+    else . end)
+    | .enabledPlugins = ((.enabledPlugins // {}) + ($live.enabledPlugins // {}))
     | .extraKnownMarketplaces = ($live.extraKnownMarketplaces // {})
     # UI-toggled keys (/model, /effort, /theme, /voice, etc.): live wins if set
     | . + ($live | with_entries(select(.key | IN(
