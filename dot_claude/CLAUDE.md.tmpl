@@ -11,5 +11,6 @@ You're in a Windows Subsystem for Linux (WSL) environment.
 - **Open local files in Windows default app** (HTML, PDF, images, etc.): `cd /mnt/c && cmd.exe /c start "" "$(wslpath -w '<linux-path>')"`. Required because cmd.exe/explorer.exe reject UNC paths (`\\wsl.localhost\...`) as cwd — switching to `/mnt/c` first avoids the "UNC paths are not supported" error. The empty `""` after `start` is the window title placeholder. Do NOT use `xdg-open` for local files — it does not route them to Windows browsers.
 {{- end }}
 {{- if .is_macos }}
+- **Homelab work has one home: `~/Projects/homelab-workspace`.** That covers MealThyme, Mealie, Paperless, the notes vault's hosting, BookOrbit, Pocket ID, any `*.swedishwalrus.casa` service and their Claude connectors. Whatever folder or Claude project a request arrives in, before changing any of them: read that folder's `CLAUDE.md` and `BACKLOG.md` from `origin/main` (`git fetch` first). Everything runs on the server `walruscasa-1` and deploys from GitHub; never start or deploy homelab services on this Mac. If a doc or script says otherwise, it's out of date: stop and say so.
 - Use `pbcopy`/`pbpaste` for clipboard, and `open` for URLs and files.
 {{- end }}
