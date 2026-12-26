@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Open the Claude Code swarm hub, or run any of its commands (swarm help).
+# The real script lives in the homelab workspace.
+script="$HOME/Projects/homelab-workspace/scripts/swarm"
+[ -x "$script" ] || { echo "swarm: $script isn't on this machine" >&2; exit 1; }
+exec "$script" "$@"
