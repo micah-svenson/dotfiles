@@ -1,6 +1,8 @@
 {{- if or (not .is_macos) .is_work }}
 .ssh
 .ssh/**
+Library/LaunchAgents
+Library/LaunchAgents/**
 {{- end }}
 {{- if .is_work }}
 .oh-my-zsh/custom/plugins/notes
